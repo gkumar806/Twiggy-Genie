@@ -112,9 +112,9 @@ _Pending Phase 6 evaluation run (at least 25 sample intents end-to-end)._
 
 ## 13. Deployment Links
 
-- **Frontend**: _Pending Phase 7_
-- **Commerce API**: _Pending Phase 7_
-- **MCP Endpoint**: _Pending Phase 7_
+- **Frontend**: https://twiggy-web-3adl.onrender.com
+- **Commerce API**: https://twiggy-api-ykep.onrender.com
+- **MCP Endpoint**: https://twiggy-mcp-d1y2.onrender.com
 
 ## 14. Security and Guardrails
 
