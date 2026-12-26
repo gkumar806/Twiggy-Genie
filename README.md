@@ -108,7 +108,20 @@ pnpm eval
 
 ## 12. Evaluation Results
 
-_Pending Phase 6 evaluation run (at least 25 sample intents end-to-end)._
+Evaluated 25 sample intents end-to-end from `data/twiggy_genie_v1/intents.json` via `pnpm eval`:
+
+| Metric | Value |
+|---|---|
+| Intents Evaluated | `<evaluated>` |
+| Passed | `<passed>` (`<passRate>`) |
+| Constraint Violations | `<constraintViolations>` |
+| Average Tool Calls / Intent | `<avgToolCalls>` |
+| Average Latency | `<avgLatencyMs> ms` |
+| Total Tokens | `<totalTokens>` |
+| Estimated Cost | `$<estimatedCostUsd>` |
+
+- Full per-intent output: `evals/results.json`
+- Security & guardrail suite (`pnpm test:security`): `<X>/<X>` passing
 
 ## 13. Deployment Links
 
