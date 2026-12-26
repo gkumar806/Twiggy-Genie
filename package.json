@@ -16,7 +16,6 @@
     "eval": "tsx evals/run-evals.ts"
   },
   "devDependencies": {
-    "pnpm": "^9.15.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   },
