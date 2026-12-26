@@ -3,7 +3,7 @@ services:
     name: twiggy-api
     runtime: node
     plan: free
-    buildCommand: pnpm install --frozen-lockfile && pnpm db:generate && pnpm build
+    buildCommand: pnpm install --no-frozen-lockfile && pnpm db:generate && pnpm build
     startCommand: node apps/api/dist/index.js
     healthCheckPath: /health
     envVars:
@@ -26,7 +26,7 @@ services:
     name: twiggy-mcp
     runtime: node
     plan: free
-    buildCommand: pnpm install --frozen-lockfile && pnpm --filter @twiggy/shared build && pnpm --filter @twiggy/mcp-server build
+    buildCommand: pnpm install --no-frozen-lockfile && pnpm --filter @twiggy/shared build && pnpm --filter @twiggy/mcp-server build
     startCommand: node apps/mcp-server/dist/index.js
     healthCheckPath: /health
     envVars:
@@ -38,7 +38,7 @@ services:
   - type: web
     name: twiggy-web
     runtime: static
-    buildCommand: pnpm install --frozen-lockfile && pnpm --filter @twiggy/web build
+    buildCommand: pnpm install --no-frozen-lockfile && pnpm --filter @twiggy/web build
     staticPublishPath: apps/web/dist
     routes:
       - type: rewrite
