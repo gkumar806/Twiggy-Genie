@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: twiggy-api
+    runtime: node
+    plan: free
+    buildCommand: pnpm install --frozen-lockfile && pnpm db:generate && pnpm build
+    startCommand: node apps/api/dist/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: MCP_PUBLIC_URL
+        value: https://twiggy-mcp.onrender.com/mcp
+      - key: CONFIRMATION_TTL_SECONDS
+        value: "300"
+
+  - type: web
+    name: twiggy-mcp
+    runtime: node
+    plan: free
+    buildCommand: pnpm install --frozen-lockfile && pnpm --filter @twiggy/shared build && pnpm --filter @twiggy/mcp-server build
+    startCommand: node apps/mcp-server/dist/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: COMMERCE_API_URL
+        value: https://twiggy-api.onrender.com
+
+  - type: web
+    name: twiggy-web
+    runtime: static
+    buildCommand: pnpm install --frozen-lockfile && pnpm --filter @twiggy/web build
+    staticPublishPath: apps/web/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        value: https://twiggy-api.onrender.com

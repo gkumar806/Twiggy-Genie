@@ -120,7 +120,7 @@ const isDirectRun =
   path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 if (isDirectRun) {
-  const port = Number(process.env.MCP_PORT) || 8001;
+  const port = Number(process.env.PORT || process.env.MCP_PORT) || 8001;
   const app = createMcpApp();
   app.listen(port, () => {
     console.log(`Twiggy MCP Server listening on http://localhost:${port}/mcp`);
