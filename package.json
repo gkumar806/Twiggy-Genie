@@ -1,0 +1,27 @@
+{
+  "name": "twiggy-genie",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Twiggy Genie - AI-powered food-commerce backend, remote Streamable HTTP MCP server, and Genie web agent",
+  "scripts": {
+    "dev:api": "pnpm --filter @twiggy/api dev",
+    "dev:mcp": "pnpm --filter @twiggy/mcp-server dev",
+    "dev:web": "pnpm --filter @twiggy/web dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "test:security": "tsx --test tests/security.test.ts",
+    "db:generate": "pnpm --filter @twiggy/database generate",
+    "db:push": "pnpm --filter @twiggy/database push",
+    "db:seed": "pnpm --filter @twiggy/database seed",
+    "eval": "tsx evals/run-evals.ts"
+  },
+  "devDependencies": {
+    "pnpm": "^9.15.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}
