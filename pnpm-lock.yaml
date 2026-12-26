@@ -151,6 +151,9 @@ importers:
         specifier: ^8.23.1
         version: 8.23.1
     devDependencies:
+      '@types/node':
+        specifier: ^22.10.2
+        version: 22.20.8
       prisma:
         specifier: ^6.1.0
         version: 6.19.3(typescript@5.9.3)
